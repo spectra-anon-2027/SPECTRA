@@ -1,0 +1,26 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Regenerable binary BSIM4 lookup tables (generated via python -m scripts.gen_lut)
+data/lut/*.npz
+data/lut/*.log
+
+# Local secrets (never commit)
+.env
+.env.*
+
+# OS & LaTeX build intermediates
+.DS_Store
+Thumbs.db
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex*

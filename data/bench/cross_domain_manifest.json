@@ -1,0 +1,268 @@
+{
+  "schema": "spectra-cross-domain/v1",
+  "model": "gpt-6.1-sol",
+  "metrics": [
+    "tt_success",
+    "pvt_success",
+    "mean_normalized_violation",
+    "median_normalized_violation",
+    "simulations_to_first_pass",
+    "simulations",
+    "llm_calls",
+    "wall_seconds",
+    "tokens_in",
+    "tokens_out",
+    "cost_usd",
+    "crash_rate"
+  ],
+  "tracks": [
+    {
+      "id": "analoggym_amp_ldo",
+      "source": "CODA-Team/AnalogGym",
+      "source_url": "https://github.com/CODA-Team/AnalogGym",
+      "paper_url": "https://arxiv.org/abs/2409.08534",
+      "pdks": [
+        "sky130"
+      ],
+      "simulators": [
+        "ngspice-44.2",
+        "Xyce-7.10"
+      ],
+      "families": [
+        "amplifier",
+        "ldo"
+      ],
+      "topology_policy": "public source topology digest",
+      "corners": "canonical 45-condition PVT grid for completed matched cells",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budget": {
+        "simulations": 300,
+        "llm_calls": 12
+      },
+      "status": "matched_completed_for_HoiLee_and_Leung"
+    },
+    {
+      "id": "opensource_31",
+      "source": "jialinlu/opensource-analog-circuits",
+      "source_url": "https://github.com/jialinlu/opensource-analog-circuits",
+      "pdks": [
+        "ptm45",
+        "ptm180",
+        "sky130",
+        "bjt_public",
+        "asap7"
+      ],
+      "simulators": [
+        "ngspice-44.2",
+        "Xyce-7.10"
+      ],
+      "families": [
+        "opamp",
+        "ldo",
+        "bandgap",
+        "por",
+        "vco",
+        "bjt_amp"
+      ],
+      "topology_policy": "public source topology digest",
+      "corners": "source-declared corners, mapped only where metric semantics match",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budget": {
+        "simulations": 300,
+        "llm_calls": 12
+      },
+      "status": "server_matched_complete_for_declared_public_strata; PTM45/BPTM45 gh_autockt TT-only merged; PTM180/BJT TT-only merged; Xyce BJT merged; SKY130 LP tuned 45-condition merged; ASAP7 LDO 45-condition merged; SKY130 LDO 45-condition merged; default-capability-32-of-32-receipt-complete; Xyce AC translator smoke-tested; SKY130 LP full Xyce 45-condition matched receipt complete"
+    },
+    {
+      "id": "ampicbench_public",
+      "source": "AMPICLab/AMPICBench",
+      "source_url": "https://github.com/AMPICLab/AMPICBench",
+      "paper_url": null,
+      "pdks": [
+        "sky130"
+      ],
+      "simulators": [
+        "ngspice-44.2",
+        "Xyce-7.10"
+      ],
+      "families": [
+        "bias",
+        "opamp",
+        "current_mirror",
+        "filter",
+        "reference"
+      ],
+      "topology_policy": "public source topology digest and per-corner operating-region receipt",
+      "corners": "source-declared corners, mapped only where metric semantics match",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budget": {
+        "simulations": 300,
+        "llm_calls": 12
+      },
+      "status": "server-pvt-capability-complete-135-of-135; source-audit-complete; ranking-adapter-pending"
+    },
+    {
+      "id": "sganalog_tapeout",
+      "source": "Li-Yueting/SGAnalog",
+      "source_url": "https://github.com/Li-Yueting/SGAnalog",
+      "paper_url": null,
+      "pdks": [
+        "sky130"
+      ],
+      "simulators": [
+        "ngspice-44.2 (native harness)",
+        "ngspice-45.2 (upstream source protocol)"
+      ],
+      "families": [
+        "tapeout_analog_mixed_signal"
+      ],
+      "topology_policy": "commit-pinned tapeout topology with graph-deduplicated split",
+      "corners": "source testbench corners, independent validation seed for mismatch where available",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budget": {
+        "simulations": 300,
+        "llm_calls": 12
+      },
+      "status": "native_docker_free_harness_complete_17_tasks_x_3; gpt-6.1-sol 51 rows; 48 ok/3 failed; capability-only"
+    },
+    {
+      "id": "atlas_dual_pdk",
+      "source": "youngmin0oh/atlas",
+      "source_url": "https://github.com/youngmin0oh/atlas",
+      "pdks": [
+        "sky130",
+        "gf180mcu"
+      ],
+      "simulators": [
+        "ngspice-44.2"
+      ],
+      "families": [
+        "public_atlas_circuits"
+      ],
+      "topology_policy": "ATLAS benchmark topology digest",
+      "corners": "ATLAS source protocol plus matched PVT verifier",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budget": {
+        "simulations": 300,
+        "llm_calls": 12
+      },
+      "status": "matched_completed_gf180_stratum"
+    },
+    {
+      "id": "analog_design_bench",
+      "source": "Arcadia-2026/analog-design-bench",
+      "source_url": "https://huggingface.co/datasets/Arcadia-2026/analog-design-bench",
+      "pdks": [
+        "sky130"
+      ],
+      "simulators": [
+        "ngspice"
+      ],
+      "families": [
+        "amplifier",
+        "filter",
+        "power",
+        "reference",
+        "rf",
+        "high_speed",
+        "data_converter",
+        "sampling"
+      ],
+      "topology_policy": "public verifier topology digest",
+      "corners": "task-declared verifier corners",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budget": {
+        "simulations": 300,
+        "llm_calls": 12
+      },
+      "status": "source_audit_complete_50_tasks_capability_only",
+      "source_commit": "972f7cd7c95381134387b250edf18f3bd23bdd25",
+      "task_count": 50,
+      "pvt_declared_tasks": 38,
+      "mismatch_declared_tasks": 36,
+      "receipt": "results/analog_design_bench_v2_source_audit.json"
+    },
+    {
+      "id": "loadbench_ml",
+      "source": "FilipeAz/LOADBench-Scripts",
+      "source_url": "https://github.com/FilipeAz/LOADBench-Scripts",
+      "paper_url": "https://arxiv.org/abs/2610.21591",
+      "pdks": [
+        "sky130"
+      ],
+      "simulators": [
+        "ngspice-44.2 (source-defined)"
+      ],
+      "families": [
+        "opamp"
+      ],
+      "topology_policy": "LOADBench held-out topology list and structural matcher",
+      "corners": "source-defined dataset testbenches",
+      "seeds": [],
+      "budget": {
+        "simulations": null,
+        "llm_calls": null
+      },
+      "status": "source_scripts_audit_complete_dataset_not_downloaded_capability_only",
+      "source_commit": "03cc45620afbbbee19652d83d625f26f3368d951",
+      "task_count": 6,
+      "receipt": "results/loadbench_scripts_source_audit.json",
+      "license_status": "no-license-file-in-script-repository"
+    },
+    {
+      "id": "analog_port_bench",
+      "source": "saeidrajabii/AnalogPortBench",
+      "source_url": "https://github.com/saeidrajabii/AnalogPortBench",
+      "paper_url": "https://arxiv.org/abs/2610.33088",
+      "pdks": [
+        "gf180mcu",
+        "sky130"
+      ],
+      "simulators": [
+        "ngspice"
+      ],
+      "families": [
+        "opamp",
+        "ldo",
+        "reference",
+        "data_converter"
+      ],
+      "topology_policy": "source-netlist to target-PDK transfer with feasible and infeasible tasks",
+      "corners": "five-corner source reference",
+      "seeds": [],
+      "budget": {
+        "simulations": null,
+        "llm_calls": null
+      },
+      "status": "source_code_audit_complete_golden_audit_partial_timeout_capability_only",
+      "source_commit": "5dc16f1c01858664f1912a84abfc06fd4c69f6de",
+      "task_count": 54,
+      "receipt": "results/analog_port_bench_source_audit.json",
+      "golden_attempt_receipt": "results/golden_attempt_timeout_receipt.json"
+    }
+  ]
+}

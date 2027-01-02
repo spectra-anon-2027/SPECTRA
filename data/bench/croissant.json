@@ -1,0 +1,892 @@
+{
+ "@context": {
+  "@vocab": "https://schema.org/",
+  "sc": "https://schema.org/",
+  "cr": "http://mlcommons.org/croissant/",
+  "dct": "http://purl.org/dc/terms/",
+  "rai": "http://mlcommons.org/croissant/RAI/"
+ },
+ "@type": "sc:Dataset",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "name": "SPECTRA-Bench",
+ "description": "Natural-language transistor-level analog synthesis tasks on the SkyWater SKY130 PDK with executable feasibility certificates; robust tasks are certified on 45 process, temperature and supply conditions.",
+ "license": "https://opensource.org/licenses/MIT",
+ "citeAs": "Anonymous. SPECTRA-Bench. 2027.",
+ "version": "1.1.0",
+ "rai:dataCollection": "Synthetic engineering tasks: parametric SKY130 reference circuits explored by random-scalarization CMA-ES with ngspice; specifications derived from re-simulated reference designs with tiered margins; 25 practitioner tasks written from textbook specifications.",
+ "rai:dataCollectionType": [
+  "Simulation",
+  "Manual Human Curation"
+ ],
+ "rai:dataPreprocessingProtocol": "Reference designs are refined toward the Pareto front and re-verified at TT or on all 45 process/temperature/supply conditions; tasks whose reference fails its derived specifications are discarded.",
+ "rai:dataLimitations": "Pre-layout simulation only (no parasitic extraction); one open PDK (SKY130) and one simulator family (ngspice); feasibility is certified for 92 template-derived tasks and the held-out suite, not for the 25 practitioner tasks.",
+ "rai:dataBiases": "Topologies come from 28 textbook templates and 12 families; specifications near each template's frontier favour designs of that template family.",
+ "rai:personalSensitiveInformation": "None. The dataset contains no personal or sensitive data.",
+ "rai:dataUseCases": "Benchmarking language-model agents, optimizers and hybrid methods for analog synthesis and sizing under explicit simulation and model-call budgets. Not for certifying silicon.",
+ "rai:dataSocialImpact": "Lowers the cost of analog design exploration; results are simulator-specific and require foundry sign-off before fabrication.",
+ "rai:dataReleaseMaintenancePlan": "Content-addressed task files with manifests; new held-out suites use new seeds and never overwrite earlier files.",
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "all_tasks",
+   "name": "all_tasks.jsonl",
+   "description": "SPECTRA-Bench v1 end-to-end tasks (117)",
+   "contentUrl": "data/bench/all_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "407bc4f707897f2c9af0601416daa5b52a01330420d223300261b9a897524a43"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "designer_tasks",
+   "name": "designer_tasks.jsonl",
+   "description": "Practitioner tasks without certificates (25)",
+   "contentUrl": "data/bench/designer_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "ef332227ec074fae7c2264cbc987e9fc073cf2dbcba8c29146504db9a211c974"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "sizing36",
+   "name": "paper_sizing_tasks.jsonl",
+   "description": "Fixed-topology view, 36 tasks",
+   "contentUrl": "data/bench/paper_sizing_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "c0caacbc5e91dfac5fd1446d8fd3b6a2741db3c66bb15bc1c71bdde1ec0de2f6"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "sizing92",
+   "name": "all_sizing_tasks.jsonl",
+   "description": "Fixed-topology view, 92 tasks",
+   "contentUrl": "data/bench/all_sizing_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "c8de45ac810e3ee02b9560b4fee9dd0438ea99875e1825b31acc75cc731a347d"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "heldout",
+   "name": "heldout_tasks.jsonl",
+   "description": "SPECTRA-Bench-H held-out tasks (end-to-end view)",
+   "contentUrl": "data/bench/heldout_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "35b2221cc4db7a8c887ce9904312637f33c56cc36a1fe53273160d79f31b859f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "heldout_sizing",
+   "name": "heldout_sizing_tasks.jsonl",
+   "description": "SPECTRA-Bench-H held-out tasks (fixed-topology view)",
+   "contentUrl": "data/bench/heldout_sizing_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "a732dfc4ffbec6188fd947b32a3eef259ffb4cabad66fbc6140c6dfc2d9b5e46"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "heldout_robust",
+   "name": "heldout_sizing_robust.jsonl",
+   "description": "SPECTRA-Bench-H robust subset (fixed-topology view, 45 conditions)",
+   "contentUrl": "data/bench/heldout_sizing_robust.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "57c391480bb805ca9d8e497e2c01c442051145f14e8eb6b8a13360522dd48959"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "analoggym_sizing",
+   "name": "analoggym_sizing_tasks.jsonl",
+   "description": "AnalogGym-derived fixed-topology tasks (third-party testbenches and topologies, BSD-3-Clause; built after the method freeze)",
+   "contentUrl": "data/bench/analoggym_sizing_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "7c14f56fc1706a47297e5269f6462a768b6fe21cf3ff7451ebecd7ccbb2a43e5"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "dev24_sizing",
+   "name": "dev24_sizing_tasks.jsonl",
+   "description": "Development split used for variant selection (fixed-topology view)",
+   "contentUrl": "data/bench/dev24_sizing_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "2db79c8db300195e38c75365d43473c2ade0b654a24a2219a56b453b1acb6165"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "dev12_e2e",
+   "name": "dev12_e2e_tasks.jsonl",
+   "description": "Development split used for variant selection (end-to-end view)",
+   "contentUrl": "data/bench/dev12_e2e_tasks.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "c233e63320161b13a03e5a8180c77698a9f4fdda4ac69a9da96aae12c0a5b986"
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "all_tasks_records",
+   "name": "all_tasks_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "all_tasks/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "all_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "all_tasks/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "all_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "all_tasks/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "all_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "all_tasks/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "all_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "all_tasks/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "all_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "designer_tasks_records",
+   "name": "designer_tasks_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "designer_tasks/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "designer_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "designer_tasks/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "designer_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "designer_tasks/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "designer_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "designer_tasks/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "designer_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "designer_tasks/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "designer_tasks"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "sizing36_records",
+   "name": "sizing36_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "sizing36/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing36"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing36/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing36"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing36/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing36"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing36/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "sizing36"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing36/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing36"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "sizing92_records",
+   "name": "sizing92_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "sizing92/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing92"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing92/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing92"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing92/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing92"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing92/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "sizing92"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sizing92/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sizing92"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "heldout_records",
+   "name": "heldout_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "heldout/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "heldout"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "heldout_sizing_records",
+   "name": "heldout_sizing_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_sizing/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_sizing/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_sizing/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_sizing/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_sizing/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "heldout_robust_records",
+   "name": "heldout_robust_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_robust/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_robust"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_robust/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_robust"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_robust/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_robust"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_robust/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_robust"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "heldout_robust/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "heldout_robust"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "analoggym_sizing_records",
+   "name": "analoggym_sizing_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "analoggym_sizing/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "analoggym_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "analoggym_sizing/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "analoggym_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "analoggym_sizing/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "analoggym_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "analoggym_sizing/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "analoggym_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "analoggym_sizing/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "analoggym_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "dev24_sizing_records",
+   "name": "dev24_sizing_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "dev24_sizing/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev24_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev24_sizing/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev24_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev24_sizing/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev24_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev24_sizing/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "dev24_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev24_sizing/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev24_sizing"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "dev12_e2e_records",
+   "name": "dev12_e2e_records",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "dev12_e2e/id",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev12_e2e"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev12_e2e/family",
+     "name": "family",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev12_e2e"
+      },
+      "extract": {
+       "jsonPath": "$.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev12_e2e/nl_spec",
+     "name": "nl_spec",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev12_e2e"
+      },
+      "extract": {
+       "jsonPath": "$.nl_spec"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev12_e2e/robust",
+     "name": "robust",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "dev12_e2e"
+      },
+      "extract": {
+       "jsonPath": "$.robust"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "dev12_e2e/specs",
+     "name": "specs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "dev12_e2e"
+      },
+      "extract": {
+       "jsonPath": "$.specs"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
